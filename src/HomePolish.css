@@ -1,0 +1,111 @@
+/* HomePolish.css: load AFTER Home.css. The season banner is not touched.
+   Theme: the rounded arch of a temple doorway. */
+
+/* ---------- Hero thumbnails ---------- */
+.home-page-thumb { border-radius: 30px 30px 8px 8px; height: 66px; width: 84px; opacity: 0.6; }
+
+/* ---------- Facility cards: temple arches ---------- */
+.home-page-facility {
+  border-radius: 160px 160px 18px 18px;
+  background: linear-gradient(180deg, #fff6e0 0%, var(--card) 48%);
+  border-color: #ead9b4;
+}
+.home-page-facility::before { /* inner arch line */
+  inset: 8px; width: auto; height: auto; transform: none; opacity: 1;
+  border: 1px solid rgba(227, 166, 60, 0.35);
+  border-radius: 152px 152px 12px 12px;
+  background: none; pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+.home-page-facility:hover { border-color: var(--saffron); }
+.home-page-facility:hover::before { border-color: var(--saffron); }
+.home-page-facility-icon {
+  background: var(--card);
+  box-shadow: 0 0 0 1px rgba(227, 166, 60, 0.5), 0 10px 20px -10px rgba(185, 125, 22, 0.5);
+}
+
+@media (min-width: 601px) {
+  .home-page-facility { padding: 48px 32px 38px; }
+
+  /* Trust band: quiet dividers instead of side bars */
+  .home-page-trust { gap: 0; }
+  .home-page-trust li { padding: 2px 28px; border-left: 1px solid var(--line); }
+  .home-page-trust li:first-child { padding-left: 0; border-left: 0; }
+}
+
+/* ---------- Map frame ---------- */
+.home-page-map { border-color: #ead9b4; box-shadow: 0 0 0 6px rgba(227, 166, 60, 0.1), var(--shadow-md); }
+
+/* ---------- Booking CTA: doorway outline ---------- */
+.home-page-cta::after {
+  content: ""; position: absolute; right: 48px; bottom: -1px; width: 240px; height: 82%;
+  border: 1px solid rgba(243, 205, 130, 0.3); border-bottom: 0;
+  border-radius: 120px 120px 0 0; pointer-events: none;
+  box-shadow: 0 0 0 16px rgba(243, 205, 130, 0.05), 0 0 0 34px rgba(243, 205, 130, 0.03);
+}
+
+/* ---------- FAQ ---------- */
+.home-page-faq-list { gap: 12px; }
+.home-page-faq-item { border-radius: 14px; box-shadow: none; }
+.home-page-faq-item.is-open {
+  border-color: #ead9b4;
+  background: linear-gradient(180deg, #fff8e9, var(--card) 80%);
+  box-shadow: inset 4px 0 0 var(--saffron), var(--shadow-md);
+}
+.home-page-faq-icon { width: 32px; height: 36px; border-radius: 16px 16px 6px 6px; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .home-page-facility { border-radius: 70px 70px 12px 12px; }
+  .home-page-facility::before { inset: 4px; border-radius: 66px 66px 9px 9px; }
+  .home-page-trust li { padding-left: 14px; border-left: 3px solid var(--saffron); }
+  .home-page-cta::after { display: none; }
+}
+
+/* ---------- Holiday theme (only while .is-holiday is on <main>) ---------- */
+
+/* String lights along the top of the hero */
+.is-holiday .home-page-hero-media::before {
+  content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 30px;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20px 17px, #ffd978 4px, rgba(255, 217, 120, 0.35) 6px, transparent 11px) 0 0 / 80px 30px repeat-x,
+    radial-gradient(circle at 60px 19px, #ff9a5c 4px, rgba(255, 154, 92, 0.35) 6px, transparent 11px) 0 0 / 80px 30px repeat-x,
+    radial-gradient(50% 12px at 50% 0, transparent 90%, rgba(255, 255, 255, 0.5) 95%, transparent) 0 0 / 40px 30px repeat-x;
+  animation: home-lights 2.8s ease-in-out infinite alternate;
+}
+@keyframes home-lights { from { opacity: 0.65; } to { opacity: 1; } }
+
+/* Festive sparkle in heading dividers */
+.is-holiday .home-page-heading h2::after { content: "✦"; font-size: 14px; }
+
+/* Warm fairy-light dots on the booking box */
+.is-holiday .home-page-cta {
+  background:
+    radial-gradient(circle at 12% 22%, #ffd978 2px, transparent 5px),
+    radial-gradient(circle at 38% 84%, #ffd978 2px, transparent 5px),
+    radial-gradient(circle at 57% 16%, #ff9a5c 2px, transparent 5px),
+    radial-gradient(circle at 94% 30%, #ffd978 2px, transparent 5px),
+    radial-gradient(420px 260px at 92% 0%, rgba(227, 166, 60, 0.5), transparent 70%),
+    linear-gradient(135deg, var(--green), var(--green-deep));
+}
+
+/* ---------- Spacing and readability ---------- */
+@media (min-width: 901px) {
+  .home-page-section { padding-top: 80px; padding-bottom: 80px; }
+  .home-page-faq { padding-top: 0; }
+  .home-page-heading { margin-bottom: 42px; }
+}
+.home-page-hero-text { text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 600px) {
+  /* Two main hero buttons side by side, so more of the photo shows */
+  .home-page-hero-actions { gap: 10px; }
+  .home-page-hero-actions .home-page-btn { flex: 1 1 140px; width: auto; padding: 0 8px; min-height: 50px; }
+  .home-page-hero-actions .home-page-btn-link { flex-basis: 100%; min-height: 40px; }
+
+  /* Shorter trust card, so content below appears sooner */
+  .home-page-band { padding: 20px 18px; gap: 18px; }
+  .home-page-trust { gap: 12px; }
+  .home-page-trust strong { font-size: 16px; }
+}

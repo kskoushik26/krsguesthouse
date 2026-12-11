@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { trackEvent } from "../analytics";
 import "./Home.css";
+import "../HomePolish.css";
 
 // Static data lives outside the component so it isn't rebuilt on every render.
 const IMAGES = [
@@ -14,6 +15,17 @@ const PHONE = "+919448734152";
 const DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=K.R.S+Guest+House+Sigandur";
 
+// Holiday season: 20 Dec 2026 to 5 Jan 2027 (IST). Update these dates each year.
+// The banner shows "almost here" copy before the start, "on now" copy during, then hides itself.
+const SEASON_START = new Date("2026-12-11T00:00:00+05:30");
+const SEASON_END = new Date("2027-01-05T23:59:59+05:30");
+
+const getSeason = () => {
+  const now = new Date();
+  if (now > SEASON_END) return null;
+  return { live: now >= SEASON_START };
+};
+
 const FACILITIES = [
   { icon: "🛕", title: "The temple is 350 meters away.", text: "A short walk to Sigandur Chowdeshwari Temple." },
   { icon: "🛏️", title: "Rooms for 2, 4 or 6", text: "Comfortable rooms for families and groups." },
@@ -23,7 +35,7 @@ const FACILITIES = [
   { icon: "🤝", title: "Help when you need it", text: "Our local team is on hand throughout your stay." },
 ];
 
-// Merged from 14 down to 8: removed repeats (bathroom x3, hot water, cleanliness, peaceful).
+// Merged from 14 down to 9: removed repeats (bathroom x3, hot water, cleanliness, peaceful).
 const FAQS = [
   { q: "How far is the guest house from the temple?", a: "About 350 meters, an easy walk to Sigandur Chowdeshwari Temple." },
   { q: "What room types do you have?", a: "2-occupancy rooms, 4-occupancy family rooms and 6-occupancy rooms." },
@@ -39,6 +51,8 @@ const FAQS = [
 const Home = () => {
   const [selected, setSelected] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
+  const season = useMemo(getSeason, []);
+  const [showBanner, setShowBanner] = useState(true);
 
   useEffect(() => {
     // Respect users who prefer reduced motion: no auto-rotation.
@@ -51,7 +65,47 @@ const Home = () => {
   }, [selected]); // resets the timer when a thumbnail is clicked
 
   return (
-    <main className="home-page">
+   <main className={`home-page ${season ? "is-holiday" : ""}`}>
+      {/* HOLIDAY SEASON BANNER */}
+      {season && showBanner && (
+        <aside className="home-page-season" role="region" aria-label="Holiday season notice">
+          <span className="home-page-season-glow" aria-hidden="true" />
+          <div className="home-page-season-inner">
+            <span className="home-page-season-badge">
+              <span className="home-page-season-spark" aria-hidden="true">✦</span>
+              {season.live ? "Holiday season is on" : "Holiday season ahead"}
+            </span>
+            <p className="home-page-season-text">
+              Rooms fill up fast through December and New Year. Book early to get the room you want.
+            </p>
+            <div className="home-page-season-actions">
+              <Link
+                to="/enquiry"
+                className="home-page-btn home-page-btn-gold home-page-btn-sm"
+                onClick={() => trackEvent("booking", "click", "season_banner_enquiry")}
+              >
+                Reserve your room
+              </Link>
+              <a
+                href={`tel:${PHONE}`}
+                className="home-page-season-call"
+                onClick={() => trackEvent("contact", "click", "season_banner_call")}
+              >
+                Call now
+              </a>
+            </div>
+          </div>
+          <button
+            type="button"
+            className="home-page-season-close"
+            aria-label="Dismiss holiday notice"
+            onClick={() => setShowBanner(false)}
+          >
+            ×
+          </button>
+        </aside>
+      )}
+
       {/* HERO */}
       <section className="home-page-hero">
         <div className="home-page-hero-media">
@@ -124,7 +178,7 @@ const Home = () => {
           <li><strong>350 m to the temple</strong><span>Easy to walk</span></li>
         </ul>
         <a
-         href={DIRECTIONS_URL}
+          href={DIRECTIONS_URL}
           className="home-page-review-link home-page-directions-link"
           target="_blank"
           rel="noopener noreferrer"
@@ -197,7 +251,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* BOOKING CTA (now visible on mobile too) */}
+      {/* BOOKING CTA */}
       <section className="home-page-cta" aria-label="Book your stay">
         <div>
           <h2>Planning a temple visit?</h2>
@@ -221,7 +275,7 @@ const Home = () => {
         </div>
       </section>
 
-      {/* FAQ (now visible on mobile too) */}
+      {/* FAQ */}
       <section className="home-page-section home-page-faq">
         <div className="home-page-heading">
           <h2>Questions before you stay</h2>
